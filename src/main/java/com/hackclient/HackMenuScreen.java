@@ -90,13 +90,7 @@ public class HackMenuScreen extends Screen {
                     b -> MinecraftClient.getInstance().setScreen(new OreSelectScreen(this)))
                     .dimensions(listX, listY, 180, ROW_H).build());
             listY += ROW_H + GAP;
-        }
-        if (selected == Category.MISC) {
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Nick customizado >"),
-                    b -> MinecraftClient.getInstance().setScreen(new NickScreen(this)))
-                    .dimensions(listX, listY, 180, ROW_H).build());
-        }
-    }
+
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
