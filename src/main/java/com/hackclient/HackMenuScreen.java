@@ -15,7 +15,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** Menu estilo Lunar Client: abas de categoria na lateral + lista de modulos. */
 public class HackMenuScreen extends Screen {
 
     private static final int SIDEBAR_W = 90;
@@ -25,13 +24,20 @@ public class HackMenuScreen extends Screen {
 
     private Category selected = Category.COMBAT;
 
-    public HackMenuScreen() { super(Text.literal("Hack Client")); }
+    public HackMenuScreen() {
+        super(Text.literal("Hack Client"));
+    }
 
     private static Map<Category, List<Module>> groupByCategory() {
-        Map<Category, List<Module>> byCategory = new EnumMap<>(Category.class);
+        Map<Category, List<Module>> byCategory =
+                new EnumMap<>(Category.class);
+
         for (Module m : ModuleManager.all()) {
-            byCategory.computeIfAbsent(m.getCategory(), k -> new ArrayList<>()).add(m);
+            byCategory.computeIfAbsent(
+                    m.getCategory(), k -> new ArrayList<>()
+            ).add(m);
         }
+
         return byCategory;
     }
 
@@ -45,9 +51,13 @@ public class HackMenuScreen extends Screen {
     }
 
     private static Text moduleLabel(Module m) {
-        Formatting color = m.isEnabled() ? Formatting.GREEN : Formatting.GRAY;
+        Formatting color = m.isEnabled()
+                ? Formatting.GREEN : Formatting.GRAY;
+
         return Text.literal(m.getName()).formatted(color)
-                .append(Text.literal("  [" + (m.isEnabled() ? "ON" : "OFF") + "]").formatted(color));
+                .append(Text.literal("  [" +
+                        (m.isEnabled() ? "ON" : "OFF") + "]")
+                        .formatted(color));
     }
 
     @Override
@@ -57,47 +67,56 @@ public class HackMenuScreen extends Screen {
         int panelX = this.width / 2 - (SIDEBAR_W + 180) / 2;
         int panelY = this.height / 2 - 110;
 
-        // ===== abas de categoria (lateral) =====
+        // Abas de categoria
         int tabY = panelY + 30;
+
         for (Category c : Category.values()) {
             Category captured = c;
+
             Text label = c == selected
-                    ? Text.literal("> " + categoryLabel(c)).formatted(Formatting.WHITE, Formatting.BOLD)
-                    : Text.literal(categoryLabel(c)).formatted(Formatting.GRAY);
+                    ? Text.literal("> " + categoryLabel(c))
+                            .formatted(Formatting.WHITE, Formatting.BOLD)
+                    : Text.literal(categoryLabel(c))
+                            .formatted(Formatting.GRAY);
+
             ButtonWidget tab = ButtonWidget.builder(label, b -> {
                 selected = captured;
                 this.init();
             }).dimensions(panelX, tabY, SIDEBAR_W, ROW_H).build();
+
             this.addDrawableChild(tab);
             tabY += ROW_H + GAP;
         }
 
-        // ===== lista de modulos da categoria selecionada =====
+        // Lista de módulos
         int listX = panelX + SIDEBAR_W + PANEL_PAD;
         int listY = panelY + 30;
 
-        for (Module m : groupByCategory().getOrDefault(selected, List.of())) {
+        for (Module m : groupByCategory().getOrDefault(
+                selected, List.of())) {
+
             ButtonWidget btn = ButtonWidget.builder(moduleLabel(m), b -> {
                 m.toggle();
                 b.setMessage(moduleLabel(m));
             }).dimensions(listX, listY, 180, ROW_H).build();
+
             this.addDrawableChild(btn);
             listY += ROW_H + GAP;
         }
 
-                if (selected == Category.RENDER) {
-            this.addDrawableChild(ButtonWidget.builder(Text.literal("Escolher minerios >"),
-                    b -> MinecraftClient.getInstance().setScreen(new OreSelectScreen(this)))
-                    .dimensions(listX, listY, 180, ROW_H).build());
+        if (selected == Category.RENDER) {
+            this.addDrawableChild(
+                    ButtonWidget.builder(
+                            Text.literal("Escolher minerios >"),
+                            b -> MinecraftClient.getInstance()
+                                    .setScreen(new OreSelectScreen(this)))
+                            .dimensions(listX, listY, 180, ROW_H)
+                            .build()
+            );
+
             listY += ROW_H + GAP;
         }
     }
-
-    @Override
-    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
-
-    @Override
-    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
@@ -106,18 +125,29 @@ public class HackMenuScreen extends Screen {
         int panelW = SIDEBAR_W + 180 + PANEL_PAD * 2;
         int panelH = 230;
 
-        ctx.fill(panelX - PANEL_PAD, panelY - 5, panelX - PANEL_PAD + panelW, panelY - 5 + panelH, 0xDD101014);
-        ctx.fill(panelX - PANEL_PAD, panelY - 5, panelX - PANEL_PAD + panelW, panelY - 4, 0xFF3A3A50);
+        ctx.fill(panelX - PANEL_PAD, panelY - 5,
+                panelX - PANEL_PAD + panelW, panelY - 5 + panelH,
+                0xDD101014);
+
+        ctx.fill(panelX - PANEL_PAD, panelY - 5,
+                panelX - PANEL_PAD + panelW, panelY - 4,
+                0xFF3A3A50);
+
         int sepX = panelX + SIDEBAR_W + PANEL_PAD / 2;
-        ctx.fill(sepX, panelY - 5, sepX + 1, panelY - 5 + panelH, 0xFF2A2A38);
+
+        ctx.fill(sepX, panelY - 5, sepX + 1,
+                panelY - 5 + panelH, 0xFF2A2A38);
 
         super.render(ctx, mouseX, mouseY, delta);
 
         ctx.drawCenteredTextWithShadow(this.textRenderer,
-                Text.literal("Hack Client").formatted(Formatting.AQUA, Formatting.BOLD),
+                Text.literal("Hack Client")
+                        .formatted(Formatting.AQUA, Formatting.BOLD),
                 this.width / 2, panelY - 20, 0xFFFFFFFF);
     }
 
     @Override
-    public boolean shouldPause() { return false; }
+    public boolean shouldPause() {
+        return false;
+    }
 }
