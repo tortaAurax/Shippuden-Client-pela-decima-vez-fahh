@@ -1,18 +1,16 @@
-package com.hackclient.module;
+package com.hackclient.mixin;
 
-/**
- * Apelido PURAMENTE VISUAL: so troca como o seu proprio nome aparece na
- * SUA tela (a etiqueta acima da cabeca, no mundo). Nao muda seu nick
- * real, nao afeta outros jogadores e nao precisa reconectar.
- */
-public class NickModule {
-    private static String nick = "";
+import com.hackclient.module.NickModule;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.text.Text;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-    public static String getNick() { return nick; }
+@Mixin(PlayerEntity.class)
+public abstract class ClientPlayerEntityMixin {
+    @Inject(method = "getDisplayName", at = @At("HEAD"), cancellable = true)
+    private void
 
-    public static void setNick(String value) {
-        nick = value == null ? "" : value.trim();
-    }
-
-    public static boolean hasCustomNick() { return !nick.isEmpty(); }
-}
