@@ -85,12 +85,19 @@ public class HackMenuScreen extends Screen {
             listY += ROW_H + GAP;
         }
 
-        if (selected == Category.RENDER) {
+                if (selected == Category.RENDER) {
             this.addDrawableChild(ButtonWidget.builder(Text.literal("Escolher minerios >"),
                     b -> MinecraftClient.getInstance().setScreen(new OreSelectScreen(this)))
                     .dimensions(listX, listY, 180, ROW_H).build());
             listY += ROW_H + GAP;
+        }
+    }
 
+    @Override
+    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
+
+    @Override
+    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
